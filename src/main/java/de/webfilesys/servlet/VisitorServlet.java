@@ -149,11 +149,11 @@ public class VisitorServlet extends WebFileSysServlet {
             
             req.getSession(true).setAttribute(SESSION_ATTRIB_VISITOR_ID, visitorId);
             
-            PrintWriter output = new PrintWriter(new OutputStreamWriter(resp.getOutputStream(), "UTF-8"));            
-            
-            if ((viewType != null) && viewType.equals("slideshow")) {
+            PrintWriter output = new PrintWriter(new OutputStreamWriter(resp.getOutputStream(), "UTF-8"));
+
+            if ("slideshow".equals(viewType)) {
                 (new XslAlbumSlideShowHandler(req, resp, session, output, visitorUserId)).handleRequest();
-            } else if ((viewType != null) && viewType.equals("story")) {
+            } else if ("story".equals(viewType)) {
             	req.setAttribute("mode", "pictureBook");
                 (new XslPictureStoryHandler(req, resp, session, output, visitorUserId)).handleRequest();
             } else {
