@@ -36,11 +36,16 @@ function setAlbumThumbContHeightInternal() {
         windowHeight = document.documentElement.clientHeight;
     }
 
-    var offset = 170;
-    
-    var folderMetaInfElem = document.getElementById("albumDescription");
-    if (folderMetaInfElem) {
-    	offset += folderMetaInfElem.offsetHeight;
+    let offset = 120;
+
+    const albumPathElem = document.getElementById("albumPath");
+    if (albumPathElem) {
+        offset += albumPathElem.offsetHeight;
+    }
+
+    const headlineElem = document.getElementById("pictureAlbumHeadline");
+    if (headlineElem) {
+    	offset += headlineElem.offsetHeight;
     }
     
     document.getElementById("scrollAreaCont").style.height = (windowHeight - offset) + 'px';

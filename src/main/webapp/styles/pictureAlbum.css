@@ -314,10 +314,17 @@ a.pictureAlbumPaging:hover {
 div.infoIcon {
     position: absolute;
     top: 20px;
+    right: 60px;
+}
+
+div.logoutIcon {
+    position: absolute;
+    top: 20px;
     right: 20px;
 }
 
-div.infoIcon a.icon-info:before {
+div.infoIcon a.icon-info:before,
+div.logoutIcon a.icon-exit:before {
 	font-size: 28px;
 	color: #FFFF80;
 }

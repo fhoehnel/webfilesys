@@ -101,7 +101,7 @@
 
     <div class="pictureAlbumCont">
 
-      <div class="pictureAlbumHeadline">
+      <div class="pictureAlbumHeadline" id="pictureAlbumHeadline">
         <xsl:if test="pictureAlbum/description">
           <xsl:value-of select="pictureAlbum/description" disable-output-escaping="yes" />
         </xsl:if>
@@ -118,6 +118,11 @@
       <div class="infoIcon" titleResource="label.about">
         <a href="#" onclick="window.open('/webfilesys/servlet?command=versionInfo','infowindow','status=no,toolbar=no,location=no,menu=no,width=300,height=220,resizable=no,left=250,top=150,screenX=250,screenY=150')"
            class="icon-font icon-info">
+        </a>
+      </div>
+
+      <div class="logoutIcon" titleResource="label.logout">
+        <a href="/webfilesys/servlet?command=logout" class="icon-font icon-exit">
         </a>
       </div>
 
@@ -204,7 +209,7 @@
   
   <xsl:if test="count(pathElem) &gt; 1">
   
-    <div class="albumPath">
+    <div class="albumPath" id="albumPath">
 
       <xsl:for-each select="pathElem">
         <a class="pictureAlbumPath">
