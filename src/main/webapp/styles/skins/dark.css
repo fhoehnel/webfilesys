@@ -10,6 +10,10 @@ body.fileListNoMargin {
     background-color: #404040;
 }
 
+body.userSettings {
+    background-color: #404040;
+}
+
 body.popup,
 body.metainf, 
 body.compFolderResult {

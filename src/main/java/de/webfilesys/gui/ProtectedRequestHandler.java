@@ -1,21 +1,22 @@
 package de.webfilesys.gui;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
@@ -159,31 +160,16 @@ public class ProtectedRequestHandler extends RequestHandler {
 			return(false);
 		}
 
-		File sourceFile = new File(sourceFilePath);
-		long lastChangeDate = sourceFile.lastModified();
-
-		boolean copyFailed = false;
-
-        try (BufferedInputStream fin = new BufferedInputStream(new FileInputStream(sourceFilePath));
-             BufferedOutputStream fout = new BufferedOutputStream(new FileOutputStream(destFilePath))) {
-
-            byte[] buff = new byte[4096];
-            int count;
-
-            while ((count = fin.read(buff)) >= 0) {
-                fout.write(buff, 0, count);
-            }
+        try {
+            Files.copy(Paths.get(sourceFilePath), Paths.get(destFilePath),
+                    StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.COPY_ATTRIBUTES);
         } catch (Exception e) {
             LOG.error("failed to copy file {} to {}", sourceFilePath, destFilePath, e);
-            copyFailed = true;
+            return(false);
         }
 
-		if (!copyFailed) {
-			File destFile = new File(destFilePath);
-			destFile.setLastModified(lastChangeDate);
-		}
-		
-		return(!copyFailed);
+		return(true);
 	}
 	
 	public int zipTree(String currentPath, String relativePath, ZipOutputStream zipOut, int fileCount) {
@@ -294,17 +280,10 @@ public class ProtectedRequestHandler extends RequestHandler {
     }
     
 	protected List<String> getSelectedFiles() {
-		ArrayList<String> selectedFiles = new ArrayList<String>();
-
-        Enumeration<String> allKeys = req.getParameterNames();
-		
-		while (allKeys.hasMoreElements()) {
-			String paramKey = allKeys.nextElement();
-
-            if (paramKey.startsWith(LIST_PREFIX)) {
-				selectedFiles.add(paramKey.substring(LIST_PREFIX_LENGTH)); 
-            }
-		}
-		return selectedFiles;
+		Enumeration<String> paramNames = req.getParameterNames();
+		return Collections.list(paramNames).stream()
+				.filter(paramKey -> paramKey.startsWith(LIST_PREFIX))
+				.map(paramKey -> paramKey.substring(LIST_PREFIX_LENGTH))
+				.collect(Collectors.toList());
 	}
 }

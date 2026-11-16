@@ -5,9 +5,9 @@ import java.io.PrintWriter;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Date;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import de.webfilesys.*;
 import org.apache.logging.log4j.Logger;
@@ -415,6 +415,10 @@ public class ClipboardPasteRequestHandler extends UserRequestHandler
                             {
                     	        SubdirExistTester.getInstance().queuePath(parentOfSourceDir, 1, true);	        
                             }
+
+							if (WebFileSysConfig.getInstance().isReverseFileLinkingEnabled()) {
+								(new UpdateLinksAfterDirRenameThread(destSubdir, uid)).start();
+							}
                         }
 
             	        SubdirExistTester.getInstance().queuePath(destSubdir, 1, true);	        

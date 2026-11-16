@@ -8,11 +8,11 @@ import java.util.Date;
 import java.util.StringTokenizer;
 import java.util.UUID;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import de.webfilesys.WebFileSysConfig;
 import org.apache.logging.log4j.Logger;
@@ -149,11 +149,11 @@ public class VisitorServlet extends WebFileSysServlet {
             
             req.getSession(true).setAttribute(SESSION_ATTRIB_VISITOR_ID, visitorId);
             
-            PrintWriter output = new PrintWriter(new OutputStreamWriter(resp.getOutputStream(), "UTF-8"));            
-            
-            if ((viewType != null) && viewType.equals("slideshow")) {
+            PrintWriter output = new PrintWriter(new OutputStreamWriter(resp.getOutputStream(), "UTF-8"));
+
+            if ("slideshow".equals(viewType)) {
                 (new XslAlbumSlideShowHandler(req, resp, session, output, visitorUserId)).handleRequest();
-            } else if ((viewType != null) && viewType.equals("story")) {
+            } else if ("story".equals(viewType)) {
             	req.setAttribute("mode", "pictureBook");
                 (new XslPictureStoryHandler(req, resp, session, output, visitorUserId)).handleRequest();
             } else {
