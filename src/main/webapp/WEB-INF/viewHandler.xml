@@ -74,6 +74,14 @@
     </filePatternList>
   </viewHandler>
 
+  <viewHandler>
+    <class>de.webfilesys.viewhandler.MDViewHandler</class>
+    <filePatternList>
+      <filePattern>*.MD</filePattern>
+      <filePattern>*.md</filePattern>
+    </filePatternList>
+  </viewHandler>
+
   <!-- 
     This view handler for compiled Java class files requires the JAD decompiler.
     It works only on Windows and only for Java classes that do not use Java 1.5 or higher version language constructs.

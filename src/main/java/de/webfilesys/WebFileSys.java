@@ -41,7 +41,7 @@ public class WebFileSys {
 
     private static final Logger LOG = LogManager.getLogger(WebFileSys.class);
 
-    public static final String VERSION = "Version 2.33.0 (08 Nov 2026)";
+    public static final String VERSION = "Version 2.33.1-beta1 (18 Dec 2026)";
  
     public static final int OS_OS2 = 1;
     public static final int OS_WIN = 2;
