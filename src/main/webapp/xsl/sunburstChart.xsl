@@ -24,28 +24,27 @@
 	    <script type="text/javascript">
 	      var CLICK_TARGET = "/webfilesys/servlet?command=folderTreeStats&amp;path=";
 	    
-	      var windowWidth = getWinWidth();
-          var windowHeight = getWinHeight();	
-          
-          centerX = (windowHeight - 100) / 2 + 35;
-          centerY = (windowHeight - 100) / 2 + 35;
-	    
 	      var chartTreeDepth = <xsl:value-of select="/folderStats/treeDepth" />;
 	      <xsl:if test="/folderStats/hideSubTrees">
 	          chartTreeDepth = 1;
 	      </xsl:if>
 	    
-		  var innerCircleRadius = Math.round(((windowHeight - 100) / 2) / (1.2 * chartTreeDepth)) + 40;
-	      <xsl:if test="/folderStats/hideSubTrees">
-	          innerCircleRadius += 40;
-          </xsl:if>
-		  var shellWidth = Math.round(((windowHeight - 100) - (innerCircleRadius * 2))  / (1.8 *(chartTreeDepth - 1)));
-		  
-		  var colorCounter = 0;
-		  
-		  function createChart()
-		  {
-	          document.getElementById("svgChartCont").style.width = (windowWidth - 30) + "px";
+		  function createChart() {
+			  const windowWidth = getWinWidth();
+			  const windowHeight = getWinHeight();
+
+			  centerX = (windowHeight - 100) / 2 + 35;
+			  centerY = (windowHeight - 100) / 2 + 35;
+
+			  let innerCircleRadius = Math.round(((windowHeight - 100) / 2) / (1.2 * chartTreeDepth)) + 40;
+		  	  <xsl:if test="/folderStats/hideSubTrees">
+			  	  innerCircleRadius += 40;
+			  </xsl:if>
+			  const shellWidth = Math.round(((windowHeight - 100) - (innerCircleRadius * 2))  / (1.8 *(chartTreeDepth - 1)));
+
+			  let colorCounter = 0;
+
+			  document.getElementById("svgChartCont").style.width = (windowWidth - 30) + "px";
 	          document.getElementById("svgChartCont").style.height = (windowHeight - 30) + "px";
 	    
 	          document.getElementById("svgChart").style.width = (windowWidth - 30) + "px";
@@ -206,7 +205,7 @@
 		</script>
 	  
 	  </head>
-	  <body onload="createChart()">
+	  <body onload="setTimeout('createChart()', 200)">
 	  
         <div id="svgChartCont" style="width:970px;height:670px;background-color:ivory;border:1px solid black">
           <svg id="svgChart" xmlns="http://www.w3.org/2000/svg" version="1.1" width="970" height="670">
